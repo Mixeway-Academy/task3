@@ -11,6 +11,11 @@ ENV PASSWORD=1qaz@WSX
 # Instalujemy zależności
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Uruchamiamy testy jednostkowe. Jeśli którykolwiek się nie powiedzie,
+# unittest zwróci kod różny od 0 i `docker build` zakończy się niepowodzeniem.
+RUN python -m unittest discover -s tests -v \
+    && rm -f project/data.sqlite
+
 # Ustawiamy zmienną środowiskową, aby Flask wiedział, jak uruchomić aplikację
 ENV FLASK_APP=app.py
 ENV FLASK_RUN_HOST=0.0.0.0
