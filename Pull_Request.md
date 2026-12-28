@@ -20,10 +20,11 @@ Zakres wymagany przez zadanie:
 
 - **Wariant:** Python (aplikacja `Flask_Book_Library`).
 - **Testowana klasa:** `Book` z `project/books/models.py`.
-- **Plik testów:** `task1/Python/Flask_Book_Library/tests/test_book_model.py` (67 testów).
+- **Plik testów:** `Python/Flask_Book_Library/tests/test_book_model.py` (66 testów).
 
 Klasa `Book` korzysta z walidatorów z `project/validators.py` (whitelista znaków,
 limity długości, walidacja liczb) podpiętych przez dekorator `@validates`.
+Walidacja została przeniesiona z rozwiązania zadania 1 (repozytorium `task1`).
 
 ## Zakres testów
 
@@ -40,7 +41,7 @@ Testy podzielone są na pięć grup zgodnie z wymaganiami zadania:
 ## Wynik i interpretacja
 
 Zgodnie z treścią zadania testy weryfikują **oczekiwane** zachowanie klasy — jeśli klasa
-nie spełnia założenia, test ma się **nie udać**. Z 67 testów **10 nie przechodzi**,
+nie spełnia założenia, test ma się **nie udać**. Z 66 testów **10 nie przechodzi**,
 ponieważ ujawniają realne luki w klasie `Book`:
 
 - pole `status` nie ma żadnej walidacji, więc przyjmuje `<script>`, pusty ciąg,
@@ -52,7 +53,7 @@ Są to braki, których zadanie nie wymaga poprawiać — testy mają je jedynie 
 
 ## Modyfikacja `Dockerfile`
 
-W `task1/Python/Flask_Book_Library/Dockerfile` przed zbudowaniem obrazu uruchamiane
+W `Python/Flask_Book_Library/Dockerfile` przed zbudowaniem obrazu uruchamiane
 są testy:
 
 ```dockerfile
